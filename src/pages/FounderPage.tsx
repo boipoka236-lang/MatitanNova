@@ -28,6 +28,68 @@ import { SectionHeading } from '../components/common/SectionHeading';
 import { ProjectVisual } from '../components/common/ProjectVisual';
 import { EnquiryForm } from '../components/sections/EnquiryForm';
 
+
+
+
+
+interface FounderSocialLinks {
+  linkedin?: string;
+  github?: string;
+  email?: string;
+}
+
+interface FounderSkill {
+  name: string;
+  level: number;
+}
+
+interface FounderSkillCategory {
+  category: string;
+  skills?: FounderSkill[];
+}
+
+interface FounderEducation {
+  degree: string;
+  institution: string;
+  period: string;
+  focus?: string;
+}
+
+interface FounderExperience {
+  title: string;
+  organization: string;
+  period: string;
+  location?: string;
+  summary: string;
+}
+
+interface FounderProject {
+  title: string;
+  description: string;
+  category?: string;
+  screenshot?: string;
+  technologies?: string[];
+  githubUrl?: string;
+  liveUrl?: string;
+}
+
+interface FounderProfile {
+  name?: string;
+  designation?: string;
+  heroSubtitle?: string;
+  heroIntro?: string;
+  biography?: string;
+  resumeSummary?: string;
+  profilePicture?: string;
+  socialLinks?: FounderSocialLinks;
+  technicalSkills?: FounderSkillCategory[];
+  education?: FounderEducation[];
+  experience?: FounderExperience[];
+  featuredProjects?: FounderProject[];
+}
+
+
+
 const DEFAULT_PROFILE_IMAGE =
   'https://i.ibb.co/mFdH8fJv/Whats-App-Image-2026-12-01-at-6-15-33-PM.jpg';
 
@@ -44,7 +106,7 @@ export function FounderPage() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
 
-  const founder = settings?.founderProfile || {};
+const founder = (settings?.founderProfile ?? {}) as FounderProfile;
 
   const name = founder.name || 'Nilothpol Koner';
 
@@ -96,10 +158,16 @@ export function FounderPage() {
     ? founder.featuredProjects
     : [];
 
-  const safeUrl = (url) => {
-    if (typeof url !== 'string') return '';
-    return /^https?:\/\//i.test(url.trim()) ? url.trim() : '';
-  };
+const safeUrl = (url: unknown): string => {
+  if (typeof url !== 'string') return '';
+
+  const trimmedUrl = url.trim();
+
+  return /^https?:\/\//i.test(trimmedUrl)
+    ? trimmedUrl
+    : '';
+};
+
 
   const handleDownloadResume = () => {
     const text = [

@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    background-color: #080d19;
+    color: #ffffff;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #080d19;
+  }
+
+  :focus-visible {
+    outline: 2px solid #32d5f5;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-[#2677FF] via-[#32D5F5] to-[#8257FF] bg-clip-text text-transparent;
+  }
+
+  .glass-surface {
+    @apply bg-[#10182B]/75 backdrop-blur-xl border border-white/10;
+  }
+
+  .bg-grid-futuristic {
+    background-size: 48px 48px;
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #080d19 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

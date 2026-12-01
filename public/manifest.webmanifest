@@ -1,0 +1,16 @@
+{
+  "name": "MatitanNova",
+  "short_name": "MatitanNova",
+  "description": "Innovating Today. Engineering Tomorrow.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030612",
+  "theme_color": "#030612",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

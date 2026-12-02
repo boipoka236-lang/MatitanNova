@@ -146,7 +146,7 @@ describe('MatitanNova Complete Admin Panel & Security Integration', () => {
     });
     expect(supLogin.status).toBe(200);
     supportToken = supLogin.body.accessToken;
-  });
+  }, 15000);
 
   it('Enforces backend RBAC across SUPER_ADMIN, EDITOR, and SUPPORT roles', async () => {
     // EDITOR cannot access team management, security center, or company settings

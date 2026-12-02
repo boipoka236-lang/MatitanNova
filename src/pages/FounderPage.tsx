@@ -98,7 +98,57 @@ const DEFAULT_LINKEDIN =
 
 const DEFAULT_GITHUB = 'https://github.com/nilothpolkoner';
 
-const DEFAULT_EMAIL = 'info@matitannova.com';
+const FOUNDER_RESUME_DATA = {
+  name: 'NILOTHPOL KONER',
+  subtitle: 'Software Engineer | Founder & CEO',
+  email: 'boipoka236@gmail.com',
+  linkedin: 'https://linkedin.com/in/nilothpol-koner-b2246a293',
+  github: 'https://github.com/nilothpolkoner',
+  summary:
+    'Full-stack software engineer and technology entrepreneur with experience building web applications, cloud-connected products, and interactive user experiences. Familiar with React, TypeScript, JavaScript, Node.js, Express.js, MongoDB Atlas, REST APIs, authentication, and applied AI workflows. Founder and CEO of MatitanNova, focused on developing websites, mobile applications, custom software, and cloud-based solutions.',
+  skills: [
+    { category: 'Frontend Development', items: 'React, React Router, Next.js, Tailwind CSS, Framer Motion' },
+    { category: 'Backend Development', items: 'Node.js, Express.js, REST APIs, JWT Authentication, Role-Based Access Control (RBAC), Zod Validation' },
+    { category: 'Programming Languages', items: 'Java, JavaScript (ES2023+), Python, SQL, C' },
+    { category: 'Databases', items: 'MongoDB Atlas, Mongoose, PostgreSQL, Redis' },
+    { category: 'AI & Machine Learning', items: 'AI Application Engineering, Retrieval and Automation Pipelines, Machine Learning Foundations, Sentiment Analysis' },
+    { category: 'Cloud & Deployment', items: 'Vercel, Render, Docker, Linux, Cloud Data Storage' },
+    { category: 'UI/UX', items: 'Figma, Wireframing, Design Systems, Accessible UI (WCAG)' },
+  ],
+  experience: [
+    {
+      title: 'Founder & Chief Executive Officer | MatitanNova',
+      period: '2026 – Present',
+      summary:
+        'Founded MatitanNova to develop modern websites, mobile applications, custom software, AI-powered workflows, and cloud-based systems for businesses.',
+    },
+  ],
+  projects: [
+    {
+      title: 'Love One | Dating and Social Connection Application',
+      bullets: [
+        'Developed a dating application designed to help users discover and connect with other people.',
+        'Includes an in-app chat feature to support direct communication between users.',
+        'Uses cloud-based data storage to store and manage application data.',
+      ],
+    },
+    {
+      title: 'Moviezilla | Movie Streaming Platform',
+      bullets: [
+        'Built a movie-streaming platform inspired by popular subscription-based streaming services.',
+        'Integrated sentiment analysis to interpret user feedback and support more interactive experiences on the platform.',
+        'Designed the platform around user engagement and interaction with movie content.',
+      ],
+    },
+  ],
+  education: [
+    'Bachelor of Technology (B.Tech), Computer Science | NSHM Knowledge Campus | 65%',
+    'Higher Secondary (HS) | 78%',
+    'Madhyamik (Secondary Examination) | 83%',
+  ],
+};
+
+const DEFAULT_EMAIL = 'matridas.boipoka@matitannova.com';
 
 export function FounderPage() {
   const { settings, loading, error, reload } = useSiteSettings();
@@ -146,17 +196,62 @@ const founder = (settings?.founderProfile ?? {}) as FounderProfile;
     ? founder.technicalSkills
     : [];
 
-  const educationList = Array.isArray(founder.education)
-    ? founder.education
-    : [];
+  const educationList: FounderEducation[] =
+    Array.isArray(founder.education) && founder.education.length > 0
+      ? founder.education
+      : [
+          {
+            degree: 'Bachelor of Technology (B.Tech), Computer Science',
+            institution: 'NSHM Knowledge Campus',
+            period: '65%',
+          },
+          {
+            degree: 'Higher Secondary (HS)',
+            institution: 'Secondary / Higher Secondary Board',
+            period: '78%',
+          },
+          {
+            degree: 'Madhyamik (Secondary Examination)',
+            institution: 'Secondary Board',
+            period: '83%',
+          },
+        ];
 
-  const experienceList = Array.isArray(founder.experience)
-    ? founder.experience
-    : [];
+  const experienceList: FounderExperience[] =
+    Array.isArray(founder.experience) && founder.experience.length > 0
+      ? founder.experience
+      : [
+          {
+            title: 'Founder & Chief Executive Officer',
+            organization: 'MatitanNova',
+            period: '2026 – Present',
+            location: 'India · Global',
+            summary:
+              'Founded MatitanNova to develop modern websites, mobile applications, custom software, AI-powered workflows, and cloud-based systems for businesses.',
+          },
+        ];
 
-  const personalProjects = Array.isArray(founder.featuredProjects)
-    ? founder.featuredProjects
-    : [];
+  const personalProjects: FounderProject[] =
+    Array.isArray(founder.featuredProjects) && founder.featuredProjects.length > 0
+      ? founder.featuredProjects
+      : [
+          {
+            title: 'Love One',
+            category: 'Dating & Social Connection Application',
+            description:
+              'Developed a dating application designed to help users discover and connect with other people. Includes an in-app chat feature for direct communication and uses cloud-based data storage.',
+            technologies: ['Cloud Data Storage', 'In-App Chat', 'Mobile / Web'],
+            githubUrl: DEFAULT_GITHUB,
+          },
+          {
+            title: 'Moviezilla',
+            category: 'Movie Streaming Platform',
+            description:
+              'Built a movie-streaming platform inspired by subscription-based streaming services. Integrated sentiment analysis to interpret user feedback and support interactive experiences.',
+            technologies: ['Streaming UI', 'Sentiment Analysis', 'Full-Stack'],
+            githubUrl: DEFAULT_GITHUB,
+          },
+        ];
 
 const safeUrl = (url: unknown): string => {
   if (typeof url !== 'string') return '';
@@ -171,40 +266,32 @@ const safeUrl = (url: unknown): string => {
 
   const handleDownloadResume = () => {
     const text = [
-      name.toUpperCase(),
-      heroSubtitle,
-      `Email: ${email}`,
-      `LinkedIn: ${linkedinUrl}`,
-      `GitHub: ${githubUrl}`,
+      FOUNDER_RESUME_DATA.name,
+      FOUNDER_RESUME_DATA.subtitle,
+      `Email: ${FOUNDER_RESUME_DATA.email}  |  LinkedIn: ${FOUNDER_RESUME_DATA.linkedin}  |  GitHub: ${FOUNDER_RESUME_DATA.github}`,
       '',
-      'SUMMARY',
-      founder.resumeSummary || biography || heroIntro,
+      'PROFESSIONAL SUMMARY',
+      FOUNDER_RESUME_DATA.summary,
       '',
       'TECHNICAL SKILLS',
-      ...skillCategories.map(
-        (category) =>
-          `- ${category.category}: ${(category.skills || [])
-            .map((skill) => `${skill.name} (${skill.level}%)`)
-            .join(', ')}`
+      ...FOUNDER_RESUME_DATA.skills.map((s) => `${s.category}: ${s.items}`),
+      '',
+      'PROFESSIONAL EXPERIENCE',
+      ...FOUNDER_RESUME_DATA.experience.map(
+        (e) => `${e.title}  |  ${e.period}\n${e.summary}`
       ),
       '',
-      'EXPERIENCE',
-      ...experienceList.map(
-        (item) =>
-          `- ${item.title} | ${item.organization} (${item.period})\n  ${item.summary}`
+      'SELECTED PROJECTS',
+      ...FOUNDER_RESUME_DATA.projects.map(
+        (p) => `${p.title}\n${p.bullets.map((b) => `- ${b}`).join('\n')}`
       ),
       '',
       'EDUCATION',
-      ...educationList.map(
-        (item) =>
-          `- ${item.degree} — ${item.institution} (${item.period})`
-      ),
+      ...FOUNDER_RESUME_DATA.education,
       '',
-      'PROJECTS',
-      ...personalProjects.map(
-        (project) =>
-          `- ${project.title}: ${project.description}`
-      ),
+      'PROFESSIONAL LINKS',
+      `LinkedIn: ${FOUNDER_RESUME_DATA.linkedin}`,
+      `GitHub: ${FOUNDER_RESUME_DATA.github}`,
     ].join('\n');
 
     const blob = new Blob([text], {
@@ -777,6 +864,15 @@ const safeUrl = (url: unknown): string => {
               </h3>
 
               <div className="flex flex-wrap gap-2">
+                <a
+                  href="/Nilothpol_Koner_ATS_Resume.docx"
+                  download="Nilothpol_Koner_ATS_Resume.docx"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2677FF] to-[#8257FF] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:brightness-110"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  Download .DOCX
+                </a>
+
                 <button
                   type="button"
                   onClick={() => window.print()}
@@ -808,21 +904,21 @@ const safeUrl = (url: unknown): string => {
 
             <div className="space-y-6 text-sm">
               <div className="border-b border-slate-200 pb-4">
-                <h2 className="font-display text-2xl font-bold">{name}</h2>
+                <h2 className="font-display text-2xl font-bold">{FOUNDER_RESUME_DATA.name}</h2>
                 <p className="font-semibold text-[#2677FF]">
-                  {heroSubtitle}
+                  {FOUNDER_RESUME_DATA.subtitle}
                 </p>
                 <p className="mt-1 break-words text-xs text-slate-600">
-                  {email} · {linkedinUrl} · {githubUrl}
+                  Email: {FOUNDER_RESUME_DATA.email} | LinkedIn: {FOUNDER_RESUME_DATA.linkedin} | GitHub: {FOUNDER_RESUME_DATA.github}
                 </p>
               </div>
 
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Summary
+                  Professional Summary
                 </h4>
                 <p className="mt-1.5 leading-relaxed text-slate-700">
-                  {founder.resumeSummary || biography || heroIntro}
+                  {FOUNDER_RESUME_DATA.summary}
                 </p>
               </div>
 
@@ -830,22 +926,11 @@ const safeUrl = (url: unknown): string => {
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Technical Skills
                 </h4>
-
-                <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                  {skillCategories.map((category, idx) => (
-                    <div
-                      key={`${category.category}-${idx}`}
-                      className="text-xs"
-                    >
-                      <strong>{category.category}:</strong>{' '}
-                      <span className="text-slate-600">
-                        {(category.skills || [])
-                          .map(
-                            (skill) =>
-                              `${skill.name} (${skill.level}%)`
-                          )
-                          .join(', ')}
-                      </span>
+                <div className="mt-2 space-y-1.5 text-xs">
+                  {FOUNDER_RESUME_DATA.skills.map((s) => (
+                    <div key={s.category}>
+                      <strong>{s.category}:</strong>{' '}
+                      <span className="text-slate-600">{s.items}</span>
                     </div>
                   ))}
                 </div>
@@ -853,16 +938,31 @@ const safeUrl = (url: unknown): string => {
 
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Experience
+                  Professional Experience
                 </h4>
-                <div className="mt-2 space-y-3">
-                  {experienceList.map((item, idx) => (
-                    <div key={`${item.title}-${idx}`}>
-                      <strong>{item.title}</strong>
-                      <p className="text-slate-600">
-                        {item.organization} · {item.period}
-                      </p>
-                      <p className="text-slate-600">{item.summary}</p>
+                <div className="mt-2 space-y-2 text-xs">
+                  {FOUNDER_RESUME_DATA.experience.map((item) => (
+                    <div key={item.title}>
+                      <strong>{item.title}</strong> · <span className="text-slate-500">{item.period}</span>
+                      <p className="mt-1 text-slate-600">{item.summary}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Selected Projects
+                </h4>
+                <div className="mt-2 space-y-3 text-xs">
+                  {FOUNDER_RESUME_DATA.projects.map((project) => (
+                    <div key={project.title}>
+                      <strong>{project.title}</strong>
+                      <ul className="mt-1 list-disc pl-4 text-slate-600 space-y-0.5">
+                        {project.bullets.map((b) => (
+                          <li key={b}>{b}</li>
+                        ))}
+                      </ul>
                     </div>
                   ))}
                 </div>
@@ -872,32 +972,11 @@ const safeUrl = (url: unknown): string => {
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Education
                 </h4>
-                <div className="mt-2 space-y-2">
-                  {educationList.map((item, idx) => (
-                    <div key={`${item.degree}-${idx}`}>
-                      <strong>{item.degree}</strong>
-                      <p className="text-slate-600">
-                        {item.institution} · {item.period}
-                      </p>
-                    </div>
+                <ul className="mt-2 space-y-1 text-xs text-slate-700">
+                  {FOUNDER_RESUME_DATA.education.map((edu) => (
+                    <li key={edu}>{edu}</li>
                   ))}
-                </div>
-              </div>
-
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Projects
-                </h4>
-                <div className="mt-2 space-y-2">
-                  {personalProjects.map((project, idx) => (
-                    <div key={`${project.title}-${idx}`}>
-                      <strong>{project.title}</strong>
-                      <p className="text-slate-600">
-                        {project.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+                </ul>
               </div>
             </div>
           </div>

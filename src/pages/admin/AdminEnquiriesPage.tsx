@@ -189,78 +189,142 @@ export function AdminEnquiriesPage() {
           No enquiries match your current filters.
         </div>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10 bg-[#17243A]">
-          <table className="w-full text-left text-xs">
-            <thead>
-              <tr className="border-b border-white/10 text-[#94A3B8]">
-                <th className="p-4">Client</th>
-                <th className="p-4">Service</th>
-                <th className="p-4">Budget / Timeline</th>
-                <th className="p-4">Submitted</th>
-                <th className="p-4">Status</th>
-                <th className="p-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/5">
-              {enquiries.map((enq) => (
-                <tr key={enq._id} className="hover:bg-white/[0.02]">
-                  <td className="p-4">
+        <>
+          {/* Mobile Cards View */}
+          <div className="mt-6 space-y-3 md:hidden">
+            {enquiries.map((enq) => (
+              <div
+                key={enq._id}
+                className="rounded-2xl border border-white/10 bg-[#17243A] p-4 space-y-3 text-xs"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
                     <span className="font-mono text-[11px] text-[#32D5F5]">
                       {enq.referenceId}
                     </span>
                     <p className="font-semibold text-white">{enq.name}</p>
                     <p className="text-[#94A3B8]">{enq.email}</p>
-                  </td>
-                  <td className="p-4 text-white">{enq.service}</td>
-                  <td className="p-4 text-[#94A3B8]">
-                    <span className="block text-white">{enq.budget}</span>
-                    <span>{enq.timeline}</span>
-                  </td>
-                  <td className="p-4 text-[#94A3B8]">
+                  </div>
+                  <span className="text-[11px] text-[#94A3B8]">
                     {new Date(enq.createdAt).toLocaleDateString()}
-                  </td>
-                  <td className="p-4">
-                    <select
-                      value={enq.status}
-                      onChange={(e) =>
-                        handleStatusChange(enq._id, e.target.value as EnquiryRecord['status'])
-                      }
-                      className="rounded-lg border border-white/15 bg-[#080D19] px-2.5 py-1.5 text-xs text-white"
+                  </span>
+                </div>
+                <div className="text-slate-200">
+                  <span className="font-medium">{enq.service}</span> · {enq.budget} · {enq.timeline}
+                </div>
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                  <select
+                    value={enq.status}
+                    onChange={(e) =>
+                      handleStatusChange(enq._id, e.target.value as EnquiryRecord['status'])
+                    }
+                    className="rounded-lg border border-white/15 bg-[#080D19] px-2.5 py-1.5 text-xs text-white"
+                  >
+                    {STATUSES.filter((s) => s !== 'All').map((st) => (
+                      <option key={st} value={st}>
+                        {st}
+                      </option>
+                    ))}
+                  </select>
+                  <div className="inline-flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelected(enq);
+                        setNotesDraft(enq.internalNotes || '');
+                      }}
+                      className="rounded-lg border border-white/15 bg-[#080D19] px-3 py-1.5 font-semibold text-[#32D5F5]"
                     >
-                      {STATUSES.filter((s) => s !== 'All').map((st) => (
-                        <option key={st} value={st}>
-                          {st}
-                        </option>
-                      ))}
-                    </select>
-                  </td>
-                  <td className="p-4 text-right">
-                    <div className="inline-flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelected(enq);
-                          setNotesDraft(enq.internalNotes || '');
-                        }}
-                        className="rounded-lg border border-white/15 bg-[#080D19] px-3 py-1.5 font-semibold text-[#32D5F5]"
-                      >
-                        View
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(enq._id)}
-                        aria-label="Delete enquiry"
-                        className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-1.5 text-rose-300"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </td>
+                      View
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(enq._id)}
+                      aria-label="Delete enquiry"
+                      className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-1.5 text-rose-300"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Laptop/Desktop Table View */}
+          <div className="mt-6 hidden overflow-x-auto rounded-2xl border border-white/10 bg-[#17243A] md:block">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-white/10 text-[#94A3B8]">
+                  <th className="p-4">Client</th>
+                  <th className="p-4">Service</th>
+                  <th className="p-4">Budget / Timeline</th>
+                  <th className="p-4">Submitted</th>
+                  <th className="p-4">Status</th>
+                  <th className="p-4 text-right">Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-white/5">
+                {enquiries.map((enq) => (
+                  <tr key={enq._id} className="hover:bg-white/[0.02]">
+                    <td className="p-4">
+                      <span className="font-mono text-[11px] text-[#32D5F5]">
+                        {enq.referenceId}
+                      </span>
+                      <p className="font-semibold text-white">{enq.name}</p>
+                      <p className="text-[#94A3B8]">{enq.email}</p>
+                    </td>
+                    <td className="p-4 text-white">{enq.service}</td>
+                    <td className="p-4 text-[#94A3B8]">
+                      <span className="block text-white">{enq.budget}</span>
+                      <span>{enq.timeline}</span>
+                    </td>
+                    <td className="p-4 text-[#94A3B8]">
+                      {new Date(enq.createdAt).toLocaleDateString()}
+                    </td>
+                    <td className="p-4">
+                      <select
+                        value={enq.status}
+                        onChange={(e) =>
+                          handleStatusChange(enq._id, e.target.value as EnquiryRecord['status'])
+                        }
+                        className="rounded-lg border border-white/15 bg-[#080D19] px-2.5 py-1.5 text-xs text-white"
+                      >
+                        {STATUSES.filter((s) => s !== 'All').map((st) => (
+                          <option key={st} value={st}>
+                            {st}
+                          </option>
+                        ))}
+                      </select>
+                    </td>
+                    <td className="p-4 text-right">
+                      <div className="inline-flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelected(enq);
+                            setNotesDraft(enq.internalNotes || '');
+                          }}
+                          className="rounded-lg border border-white/15 bg-[#080D19] px-3 py-1.5 font-semibold text-[#32D5F5]"
+                        >
+                          View
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(enq._id)}
+                          aria-label="Delete enquiry"
+                          className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-1.5 text-rose-300"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
 
       {selected && (

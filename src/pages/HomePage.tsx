@@ -122,7 +122,7 @@ export function HomePage() {
                 {settings?.wordmarkSettings?.tagline || 'Innovating Today. Engineering Tomorrow.'}
               </div>
 
-              <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.6rem] lg:leading-[1.06]">
+              <h1 className="mt-6 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.6rem] lg:leading-[1.06]">
                 {cms?.heroHeadline || (
                   <>
                     Engineering the Future of{' '}
@@ -131,26 +131,26 @@ export function HomePage() {
                 )}
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#94A3B8] sm:mt-6 sm:text-lg">
                 {cms?.heroDescription ||
                   'We build powerful digital experiences, intelligent software, and scalable technology solutions that help businesses move forward.'}
               </p>
 
-              <p className="mt-4 font-mono text-xs tracking-wide text-[#32D5F5] sm:text-sm">
+              <p className="mt-4 font-mono text-[11px] tracking-wide text-[#32D5F5] sm:text-sm">
                 {cms?.heroPillars || 'Software Development | AI Innovation | Digital Transformation'}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <Link
                   to="/get-a-quote"
-                  className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2677FF] via-[#32D5F5] to-[#8257FF] px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110 active:scale-[0.98]"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2677FF] via-[#32D5F5] to-[#8257FF] px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto"
                 >
                   Start Your Project
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
                 <Link
                   to="/projects"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#10182B] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#32D5F5]/45 hover:bg-white/10"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#10182B] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#32D5F5]/45 hover:bg-white/10 sm:w-auto"
                 >
                   Explore Our Work
                   <ArrowRight className="h-4 w-4 text-[#32D5F5]" />

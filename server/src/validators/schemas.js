@@ -181,8 +181,8 @@ export const settingsUpdateSchema = z.object({
       x: z.string().trim().max(240).optional(),
     })
     .optional(),
-  founderProfile: z.record(z.any()).optional(),
-  homepageContent: z.record(z.any()).optional(),
+  founderProfile: z.record(z.string(), z.any()).optional(),
+  homepageContent: z.record(z.string(), z.any()).optional(),
   seoSettings: z
     .object({
       defaultTitle: z.string().trim().max(160).optional(),

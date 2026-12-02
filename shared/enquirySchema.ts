@@ -51,13 +51,13 @@ export const enquirySchema = z.object({
     .optional()
     .default(''),
   service: z.enum(SERVICE_OPTIONS, {
-    errorMap: () => ({ message: 'Please select a required service.' }),
+    error: 'Please select a required service.',
   }),
   budget: z.enum(BUDGET_OPTIONS, {
-    errorMap: () => ({ message: 'Please select an estimated budget.' }),
+    error: 'Please select an estimated budget.',
   }),
   timeline: z.enum(TIMELINE_OPTIONS, {
-    errorMap: () => ({ message: 'Please select an expected project timeline.' }),
+    error: 'Please select an expected project timeline.',
   }),
   description: z
     .string()

@@ -91,7 +91,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
-            className="overflow-hidden border-t border-white/10 bg-[#080D19]/95 backdrop-blur-xl lg:hidden"
+            className="max-h-[calc(100vh-74px)] overflow-y-auto border-t border-white/10 bg-[#080D19]/95 backdrop-blur-xl lg:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6">
               {NAV_ITEMS.map((item) => (

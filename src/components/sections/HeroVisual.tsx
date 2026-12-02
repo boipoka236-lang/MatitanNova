@@ -55,26 +55,26 @@ export function HeroVisual() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#10182B]/85 p-5 shadow-[0_24px_80px_-16px_rgba(0,0,0,0.85)] backdrop-blur-2xl sm:p-6"
+        className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#10182B]/85 p-4 shadow-[0_24px_80px_-16px_rgba(0,0,0,0.85)] backdrop-blur-2xl sm:p-6"
       >
         {/* Header bar */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-4">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-            <span className="ml-2 font-mono text-xs text-[#94A3B8]">
+        <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3.5 sm:pb-4">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-rose-400/80" />
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400/80" />
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400/80" />
+            <span className="ml-1 truncate font-mono text-[11px] text-[#94A3B8] sm:ml-2 sm:text-xs">
               matitannova://core-mesh
             </span>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#32D5F5]/30 bg-[#32D5F5]/10 px-2.5 py-0.5 font-mono text-[11px] text-[#32D5F5]">
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#32D5F5]/30 bg-[#32D5F5]/10 px-2.5 py-0.5 font-mono text-[10px] text-[#32D5F5] sm:text-[11px]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#32D5F5] animate-pulse" />
             {active.badge}
           </span>
         </div>
 
         {/* Layer selector */}
-        <div className="mt-4 grid grid-cols-3 gap-2" role="tablist" aria-label="Technology layers">
+        <div className="mt-4 grid grid-cols-3 gap-1.5 sm:gap-2" role="tablist" aria-label="Technology layers">
           {LAYER_TABS.map((tab, idx) => {
             const Icon = tab.icon;
             const selected = idx === tabIdx;
@@ -85,13 +85,13 @@ export function HeroVisual() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setTabIdx(idx)}
-                className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all ${
+                className={`flex items-center justify-center gap-1 rounded-xl border px-2 py-2 text-[11px] font-semibold transition-all sm:gap-1.5 sm:px-3 sm:text-xs ${
                   selected
                     ? 'border-[#32D5F5]/50 bg-gradient-to-r from-[#2677FF]/25 to-[#8257FF]/25 text-white'
                     : 'border-white/10 bg-[#080D19]/60 text-[#94A3B8] hover:text-white'
                 }`}
               >
-                <Icon className="h-3.5 w-3.5 text-[#32D5F5]" />
+                <Icon className="h-3.5 w-3.5 shrink-0 text-[#32D5F5]" />
                 <span className="truncate">{tab.label}</span>
               </button>
             );
@@ -99,10 +99,10 @@ export function HeroVisual() {
         </div>
 
         {/* Futuristic Abstract 3D Isometric Mesh & Interconnected Network */}
-        <div className="relative mt-4 overflow-hidden rounded-2xl border border-white/10 bg-[#080D19] p-4">
+        <div className="relative mt-4 overflow-hidden rounded-2xl border border-white/10 bg-[#080D19] p-3 sm:p-4">
           <svg
             viewBox="0 0 460 220"
-            className="h-52 w-full"
+            className="h-40 w-full sm:h-52"
             fill="none"
             aria-label="Futuristic interconnected technology topology"
           >
@@ -192,14 +192,14 @@ export function HeroVisual() {
         </div>
 
         {/* Bottom telemetry strip */}
-        <div className="mt-4 grid grid-cols-3 gap-2.5">
+        <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-2.5">
           {active.metrics.map((m) => (
             <div
               key={m.k}
-              className="rounded-xl border border-white/10 bg-[#080D19]/75 px-3 py-2.5"
+              className="flex items-center justify-between rounded-xl border border-white/10 bg-[#080D19]/75 px-3 py-2 sm:block sm:py-2.5"
             >
               <p className="text-[11px] text-[#94A3B8]">{m.k}</p>
-              <p className="mt-0.5 text-xs font-semibold text-white">{m.v}</p>
+              <p className="text-xs font-semibold text-white sm:mt-0.5">{m.v}</p>
             </div>
           ))}
         </div>

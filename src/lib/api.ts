@@ -31,9 +31,19 @@ export interface AdminUser {
   mfaEnabled?: boolean;
 }
 
+async function fetchWithTimeout(input: RequestInfo | URL, init: RequestInit = {}, timeoutMs = 12000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(input, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function performRefresh(): Promise<{ accessToken: string; admin: AdminUser } | null> {
   try {
-    const res = await fetch(`${API_BASE}/api/admin/auth/refresh`, {
+    const res = await fetchWithTimeout(`${API_BASE}/api/admin/auth/refresh`, {
       method: 'POST',
       credentials: 'include',
       headers: {
@@ -68,7 +78,7 @@ async function apiRequest<T>(
     headers.set('Authorization', `Bearer ${inMemoryAccessToken}`);
   }
 
-  const response = await fetch(`${API_BASE}${endpoint}`, {
+  const response = await fetchWithTimeout(`${API_BASE}${endpoint}`, {
     ...options,
     headers,
     credentials: 'include',

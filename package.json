@@ -3,6 +3,9 @@
   "private": true,
   "version": "2.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "description": "MatitanNova Software Development Company Website, Founder Portfolio, Admin Dashboard & Express/MongoDB Backend",
   "scripts": {
     "dev": "concurrently -k -n \"API,WEB\" -c \"cyan,blue\" \"npm run dev:server\" \"npm run dev:client\"",
@@ -26,28 +29,28 @@
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "express-rate-limit": "^7.5.0",
+    "express-rate-limit": "^8.7.5",
     "framer-motion": "^11.15.0",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.469.0",
-    "mongoose": "^8.9.5",
+    "mongoose": "^9.13.1",
     "morgan": "^1.10.0",
-    "multer": "^2.0.0",
-    "nodemailer": "^6.9.16",
-    "postcss": "^8.4.49",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.2",
+    "postcss": "^8.5.34",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.1.1",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2",
-    "vite": "^6.0.6",
-    "zod": "^3.24.1"
+    "vite": "^6.4.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "concurrently": "^9.1.0",
-    "mongodb-memory-server": "^10.1.4",
+    "mongodb-memory-server": "^11.4.0",
     "supertest": "^7.0.0",
-    "vitest": "^2.1.8"
+    "vitest": "^5.1.2"
   }
 }

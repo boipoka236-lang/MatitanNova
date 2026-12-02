@@ -43,6 +43,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
+    const onAdminRoute =
+      typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
+    const hasSessionHint =
+      typeof document !== 'undefined' && document.cookie.includes('mn_csrf=');
+
+    if (!onAdminRoute && !hasSessionHint) {
+      setLoading(false);
+      return;
+    }
+
     refreshSession().finally(() => setLoading(false));
   }, []);
 
